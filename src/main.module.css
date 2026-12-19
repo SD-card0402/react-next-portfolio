@@ -1,0 +1,154 @@
+:global(*) {
+    box-sizing: border-box;
+}
+
+:global(html) {
+    scroll-behavior: smooth;
+}
+
+
+/* ========================================
+   LIGHT THEME
+======================================== */
+
+:global(:root) {
+    color-scheme: light;
+
+    --bg: #ecebe5;
+    --ink: #20201e;
+    --muted: #716f67;
+    --line: rgba(32, 32, 30, 0.16);
+    --soft: #d7d7ce;
+
+    --surface: #f1f0ea;
+    --surface-alt: #deded5;
+
+    --accent: #9fac88;
+    --accent-ink: #181916;
+
+    --card-bg: #ecebe5;
+    --image-bg: #d1d1c8;
+    --code-bg: #deded5;
+
+    --header-bg:
+        color-mix(
+            in srgb,
+            var(--bg) 88%,
+            transparent
+        );
+
+    --shadow:
+        0 24px 70px
+        rgba(32, 32, 30, 0.09);
+
+    --serif:
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        serif;
+}
+
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+:global([data-theme="dark"]) {
+    color-scheme: dark;
+
+    --bg: #171815;
+    --ink: #efeee8;
+    --muted: #aaa99f;
+    --line: rgba(239, 238, 232, 0.16);
+    --soft: #292a26;
+
+    --surface: #20211e;
+    --surface-alt: #2b2d28;
+
+    --accent: #768168;
+    --accent-ink: #f2f1eb;
+
+    --card-bg: #20211e;
+    --image-bg: #282a25;
+    --code-bg: #292b26;
+
+    --header-bg:
+        color-mix(
+            in srgb,
+            var(--bg) 88%,
+            transparent
+        );
+
+    --shadow:
+        0 24px 70px
+        rgba(0, 0, 0, 0.32);
+}
+
+
+/* ========================================
+   GLOBAL
+======================================== */
+
+:global(body) {
+    margin: 0;
+
+    background-color: var(--bg);
+    color: var(--ink);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        "Yu Gothic",
+        sans-serif;
+
+    transition:
+        background-color 400ms ease,
+        color 400ms ease;
+}
+
+:global(body),
+:global(button),
+:global(input),
+:global(textarea),
+:global(select) {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        "Yu Gothic",
+        sans-serif;
+}
+
+:global(a) {
+    color: inherit;
+    text-decoration: none;
+}
+
+:global(button) {
+    font: inherit;
+}
+
+:global(img) {
+    max-width: 100%;
+    color-scheme: normal;
+}
+
+:global(::selection) {
+    color: var(--accent-ink);
+    background-color: var(--accent);
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    :global(html) {
+        scroll-behavior: auto;
+    }
+
+    :global(body) {
+        transition: none;
+    }
+}

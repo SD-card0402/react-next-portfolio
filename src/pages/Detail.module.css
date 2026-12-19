@@ -1,0 +1,58 @@
+.wrap {
+    padding: 6rem 7vw 10rem;
+}
+.back {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+}
+.hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 7vw;
+    margin-top: 4rem;
+    align-items: start;
+}
+.visual {
+    background: var(--soft);
+    min-height: 40vh;
+}
+.visual img {
+    display: block;
+    width: 100%;
+}
+.copy {
+    position: sticky;
+    top: 125px;
+}
+.copy h1,
+.article h1 {
+    font: 400 clamp(2.6rem, 5vw, 5rem)/1.15 var(--serif);
+}
+.copy p {
+    color: var(--muted);
+    line-height: 2;
+}
+.article {
+    max-width: 780px;
+    margin: 6rem auto 0;
+    font: 400 1.05rem/2.2 var(--serif);
+}
+.article p {
+    margin: 0 0 1.8em;
+}
+.article img {
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+
+    display: block;
+    margin: 2rem auto;
+}
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+    .copy {
+        position: static;
+    }
+}

@@ -1,0 +1,765 @@
+/* ========================================
+   HERO
+======================================== */
+
+.hero {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+
+    min-height: 94vh;
+
+    padding:
+        8rem
+        4vw
+        4vw;
+
+    overflow: hidden;
+
+    border-bottom: 1px solid var(--line);
+
+    background:
+        radial-gradient(
+            circle at 78% 32%,
+            color-mix(
+                in srgb,
+                var(--soft) 86%,
+                transparent
+            ) 0%,
+            transparent 36%
+        ),
+        var(--bg);
+
+    color: var(--ink);
+
+    transition:
+        background-color 400ms ease,
+        color 400ms ease,
+        border-color 400ms ease;
+}
+
+.hero::before {
+    content: "creative";
+
+    position: absolute;
+    top: 8%;
+    right: -0.04em;
+
+    color: var(--ink);
+
+    font-family:
+        Arial,
+        "Helvetica Neue",
+        sans-serif;
+
+    font-size:
+        clamp(
+            7rem,
+            20vw,
+            19rem
+        );
+
+    font-weight: 700;
+    line-height: 0.78;
+    letter-spacing: -0.08em;
+
+    opacity: 0.98;
+
+    pointer-events: none;
+
+    animation:
+        heroWord
+        1.15s
+        cubic-bezier(0.16, 1, 0.3, 1)
+        both;
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+    right: 7vw;
+    bottom: -9vw;
+
+    width: 34vw;
+    height: 34vw;
+
+    border-radius:
+        50%
+        50%
+        44%
+        56%;
+
+    background-color: var(--ink);
+
+    opacity: 0.78;
+
+    transform: rotate(-14deg);
+
+    pointer-events: none;
+
+    animation:
+        floatingShape
+        7s
+        ease-in-out
+        infinite
+        alternate;
+
+    transition:
+        background-color 400ms ease;
+}
+
+.hero > div {
+    position: relative;
+    z-index: 2;
+
+    width: min(660px, 75%);
+
+    animation:
+        contentReveal
+        950ms
+        150ms
+        cubic-bezier(0.16, 1, 0.3, 1)
+        both;
+}
+
+.eyebrow {
+    margin:
+        0
+        0
+        2.8rem;
+
+    color: var(--muted);
+
+    font-family:
+        Arial,
+        "Helvetica Neue",
+        sans-serif;
+
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 850px;
+
+    margin:
+        0
+        0
+        2rem;
+
+    font-family:
+        Arial,
+        "Helvetica Neue",
+        "Yu Gothic",
+        sans-serif;
+
+    font-size:
+        clamp(
+            2.65rem,
+            5.8vw,
+            6rem
+        );
+
+    font-weight: 500;
+    line-height: 1.05;
+
+    letter-spacing: -0.06em;
+}
+
+.lead,
+.hero h1 + p {
+    max-width: 480px;
+
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size:
+        clamp(
+            0.82rem,
+            1vw,
+            0.98rem
+        );
+
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   CONTENT SECTION
+======================================== */
+
+.section {
+    padding:
+        10rem
+        4vw
+        12rem;
+
+    overflow: hidden;
+
+    border-bottom: 1px solid var(--line);
+
+    background-color: var(--surface);
+    color: var(--ink);
+
+    transition:
+        background-color 400ms ease,
+        color 400ms ease,
+        border-color 400ms ease;
+}
+
+.section:nth-of-type(even) {
+    background-color: var(--surface-alt);
+}
+
+.heading {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+
+    gap: 2rem;
+
+    margin-bottom: 5.5rem;
+}
+
+.heading h2 {
+    margin: 0;
+
+    color: var(--ink);
+
+    font-family:
+        Arial,
+        "Helvetica Neue",
+        sans-serif;
+
+    font-size:
+        clamp(
+            4.2rem,
+            10vw,
+            10rem
+        );
+
+    font-weight: 600;
+    line-height: 0.8;
+
+    letter-spacing: -0.075em;
+}
+
+.heading a {
+    padding-bottom: 0.45rem;
+
+    border-bottom: 1px solid currentColor;
+
+    color: var(--ink);
+
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+
+    letter-spacing: 0.08em;
+
+    transition:
+        opacity 250ms ease,
+        transform 250ms ease;
+}
+
+.heading a:hover {
+    opacity: 0.5;
+    transform: translateX(6px);
+}
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap:
+        7vw
+        2.3vw;
+
+    align-items: start;
+}
+
+.grid > * {
+    animation:
+        cardReveal
+        700ms
+        both;
+
+    animation-timeline: view();
+    animation-range:
+        entry 5%
+        cover 28%;
+}
+
+.grid > :nth-child(2) {
+    margin-top: 7vw;
+}
+
+.grid > :nth-child(3) {
+    margin-top: 2vw;
+}
+
+
+/* ========================================
+   ABOUT LINK SECTION
+======================================== */
+
+.about {
+    position: relative;
+
+    min-height: 78vh;
+
+    display: flex;
+    align-items: center;
+
+    padding:
+        clamp(7rem, 12vw, 13rem)
+        6vw;
+
+    overflow: hidden;
+
+    border-top: 1px solid var(--line);
+
+    background-color: var(--surface);
+    color: var(--ink);
+
+    transition:
+        background-color 400ms ease,
+        color 400ms ease,
+        border-color 400ms ease;
+
+    border-bottom: 1px solid color-mix(
+        in srgb,
+        var(--ink) 15%,
+        transparent
+    );
+}
+
+.about::before {
+    content: "ABOUT";
+
+    position: absolute;
+    right: -0.05em;
+    bottom: -0.16em;
+
+    color:
+        color-mix(
+            in srgb,
+            var(--ink) 8%,
+            transparent
+        );
+
+    font-family:
+        Arial,
+        "Helvetica Neue",
+        sans-serif;
+
+    font-size:
+        clamp(
+            8rem,
+            24vw,
+            25rem
+        );
+
+    font-weight: 700;
+    line-height: 0.75;
+    letter-spacing: -0.09em;
+
+    pointer-events: none;
+}
+
+.aboutInner {
+    position: relative;
+    z-index: 1;
+
+    width: min(100%, 900px);
+}
+
+.aboutLabel {
+    display: flex;
+    align-items: center;
+
+    gap: 1rem;
+
+    margin:
+        0
+        0
+        2.5rem;
+
+    color: var(--ink);
+
+    font-family:
+        Arial,
+        "Helvetica Neue",
+        sans-serif;
+
+    font-size: 0.68rem;
+    font-weight: 600;
+
+    letter-spacing: 0.22em;
+}
+
+.aboutLabel::before {
+    content: "";
+
+    display: block;
+
+    width: 48px;
+    height: 1px;
+
+    background-color: currentColor;
+}
+
+.aboutTitle {
+    margin: 0;
+
+    color: var(--ink);
+
+    font-family:
+        Arial,
+        "Helvetica Neue",
+        "Yu Gothic",
+        sans-serif;
+
+    font-size:
+        clamp(
+            3rem,
+            7vw,
+            7rem
+        );
+
+    font-weight: 600;
+    line-height: 1.02;
+
+    letter-spacing: -0.065em;
+}
+
+.aboutText {
+    max-width: 580px;
+
+    margin:
+        clamp(2.5rem, 5vw, 4.5rem)
+        0
+        0;
+
+    color:
+        color-mix(
+            in srgb,
+            var(--ink) 82%,
+            transparent
+        );
+
+    font-size:
+        clamp(
+            0.9rem,
+            1.1vw,
+            1.05rem
+        );
+
+    line-height: 2;
+    letter-spacing: 0.035em;
+}
+
+.aboutLink {
+    width:
+        clamp(
+            9rem,
+            13vw,
+            12rem
+        );
+
+    aspect-ratio: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.7rem;
+
+    margin-top:
+        clamp(
+            3rem,
+            6vw,
+            5rem
+        );
+
+    border: 1px solid var(--accent-ink);
+    border-radius: 50%;
+
+    color: var(--ink);
+    background-color: transparent;
+
+    font-family:
+        Arial,
+        "Helvetica Neue",
+        sans-serif;
+
+    font-size: 0.64rem;
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+
+    transition:
+        color 400ms ease,
+        background-color 400ms ease,
+        transform 500ms
+        cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aboutLink:hover {
+    color: var(--bg);
+    background-color: var(--ink);
+
+    transform:
+        rotate(-5deg)
+        scale(1.05);
+}
+
+.aboutArrow {
+    font-size: 1.3rem;
+
+    transition:
+        transform
+        350ms
+        ease;
+}
+
+.aboutLink:hover .aboutArrow {
+    transform: translateX(6px);
+}
+
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes contentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroWord {
+    from {
+        opacity: 0;
+        transform: translateX(9%);
+    }
+
+    to {
+        opacity: 0.98;
+        transform: translateX(0);
+    }
+}
+
+@keyframes floatingShape {
+    to {
+        transform:
+            translate(-3vw, -2vw)
+            rotate(8deg)
+            scale(1.05);
+    }
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0.15;
+        transform: translateY(55px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+    .hero::before {
+        top: 14%;
+        right: -6vw;
+    }
+
+    .hero::after {
+        right: -8vw;
+
+        width: 52vw;
+        height: 52vw;
+    }
+
+    .heading h2 {
+        font-size:
+            clamp(
+                4rem,
+                14vw,
+                8rem
+            );
+    }
+
+    .grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .grid > :nth-child(3) {
+        margin-top: 0;
+    }
+
+    .about {
+        min-height: 68vh;
+    }
+}
+
+
+/* ========================================
+   SMARTPHONE
+======================================== */
+
+@media (max-width: 620px) {
+    .hero {
+        min-height: 86svh;
+
+        padding:
+            7rem
+            5vw
+            3rem;
+    }
+
+    .hero::before {
+        content: "art";
+
+        top: 12%;
+        right: -4vw;
+
+        font-size: 45vw;
+    }
+
+    .hero::after {
+        right: -30vw;
+        bottom: 8vw;
+
+        width: 76vw;
+        height: 76vw;
+    }
+
+    .hero > div {
+        width: 87%;
+    }
+
+    .hero h1 {
+        font-size:
+            clamp(
+                2.6rem,
+                12vw,
+                4.3rem
+            );
+    }
+
+    .section {
+        padding:
+            7rem
+            5vw;
+    }
+
+    .heading {
+        display: block;
+
+        margin-bottom: 3.5rem;
+    }
+
+    .heading h2 {
+        margin-bottom: 2rem;
+
+        font-size: 20vw;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+
+        gap: 4rem;
+    }
+
+    .grid > :nth-child(2),
+    .grid > :nth-child(3) {
+        margin-top: 0;
+    }
+
+    .about {
+        min-height: auto;
+
+        padding:
+            7rem
+            5vw;
+    }
+
+    .about::before {
+        right: -0.12em;
+        bottom: -0.06em;
+
+        font-size: 36vw;
+    }
+
+    .aboutTitle {
+        font-size:
+            clamp(
+                2.8rem,
+                13vw,
+                4.5rem
+            );
+    }
+
+    .aboutText {
+        max-width: 100%;
+    }
+
+    .aboutLink {
+        width: 9rem;
+    }
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .hero::after,
+    .hero > div,
+    .grid > * {
+        animation: none;
+    }
+
+    .aboutLink,
+    .aboutArrow,
+    .heading a {
+        transition: none;
+    }
+
+    .aboutLink:hover {
+        transform: none;
+    }
+}

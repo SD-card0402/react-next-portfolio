@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/card.tsx","./src/components/layout.tsx","./src/lib/microcms.ts","./src/pages/contentpages.tsx","./src/pages/home/home.tsx","./src/types/content.ts","./vite.config.ts"],"errors":true,"version":"6.0.3"}
